@@ -86,9 +86,9 @@ public class ParasiteKingClient implements ClientModInitializer {
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof InventoryScreen inv) {
-                int x = inv.getX() + 128;
-                int y = inv.getY() + inv.getHeight() / 2 - 22;
-                inv.addDrawableChild(net.minecraft.client.gui.widget.ButtonWidget.builder(
+                                int x = (inv.width - 176) / 2 + 128;
+                int y = inv.height / 2 - 22;
+                net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(inv).add(net.minecraft.client.gui.widget.ButtonWidget.builder(
                         net.minecraft.text.Text.literal("§4☠"),
                         b -> client.setScreen(new EvolutionScreen()))
                         .dimensions(x, y, 20, 18).build());
