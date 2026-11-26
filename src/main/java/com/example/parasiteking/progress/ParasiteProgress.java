@@ -1,9 +1,10 @@
 package com.example.parasiteking.progress;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.Box;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -16,36 +17,53 @@ public class ParasiteProgress {
     public static final Map<UUID, Boolean> DISGUISED = new ConcurrentHashMap<>();
     public static final Map<UUID, Boolean> IN_MONSTER_FORM = new ConcurrentHashMap<>();
 
-    public static int getBiomass(ServerPlayerEntity p) {
+    public static int getBiomass(Entity p) {
+        if (p == null) return 0;
         return BIOMASS.computeIfAbsent(p.getUuid(), k -> 0);
     }
-    public static void addBiomass(ServerPlayerEntity p, int amount) {
+
+    public static void addBiomass(Entity p, int amount) {
+        if (p == null) return;
         BIOMASS.merge(p.getUuid(), amount, Integer::sum);
-        recalcStage(p);
+        if ((Object) p instanceof ServerPlayerEntity sp) {
+            recalcStage(sp);
+        }
     }
-    public static int getStage(ServerPlayerEntity p) {
+
+    public static int getStage(Entity p) {
+        if (p == null) return 1;
         return STAGE.computeIfAbsent(p.getUuid(), k -> 1);
     }
-    public static Set<String> getUnlocked(ServerPlayerEntity p) {
+
+    public static Set<String> getUnlocked(Entity p) {
+        if (p == null) return new HashSet<>();
         return UNLOCKED.computeIfAbsent(p.getUuid(), k -> new HashSet<>());
     }
-    public static boolean isInfected(ServerPlayerEntity p) {
+
+    public static boolean isInfected(Entity p) {
+        if (p == null) return false;
         return CHOICE_LOCKED.getOrDefault(p.getUuid(), false);
     }
-    public static boolean isDisguised(ServerPlayerEntity p) {
+
+    public static boolean isDisguised(Entity p) {
+        if (p == null) return false;
         return DISGUISED.getOrDefault(p.getUuid(), false);
     }
-    public static boolean inMonsterForm(ServerPlayerEntity p) {
+
+    public static boolean inMonsterForm(Entity p) {
+        if (p == null) return false;
         return IN_MONSTER_FORM.getOrDefault(p.getUuid(), false);
     }
 
-    public static void setInfected(ServerPlayerEntity p) {
+    public static void setInfected(Entity p) {
+        if (p == null) return;
         CHOICE_LOCKED.put(p.getUuid(), true);
         STAGE.put(p.getUuid(), 1);
         BIOMASS.merge(p.getUuid(), 15, Integer::sum);
     }
 
-    public static void onJoin(ServerPlayerEntity p) {
+    public static void onJoin(PlayerEntity p) {
+        if (p == null) return;
         BIOMASS.putIfAbsent(p.getUuid(), 0);
         STAGE.putIfAbsent(p.getUuid(), 1);
     }
@@ -66,10 +84,6 @@ public class ParasiteProgress {
     }
 
     public static void tickServer(ServerWorld world) {
-        for (ServerPlayerEntity p : world.getPlayers()) {
-            if (p.age % 100 == 0 && isInfected(p)) {
-                getUnlocked(p).add("tick_" + p.age);
-            }
-        }
+        // Стадии повышаются при прокачке навыков в древе
     }
 }
