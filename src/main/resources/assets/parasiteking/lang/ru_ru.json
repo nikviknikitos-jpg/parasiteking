@@ -1,0 +1,18 @@
+{
+  "itemGroup.parasiteking.parasiteking_tab": "Король Паразитов",
+  "item.parasiteking.assault_rifle": "Штурмовая винтовка",
+  "item.parasiteking.flamethrower": "Огнемёт чистильщиков",
+  "item.parasiteking.pheromone_staff": "Феромоновый жезл",
+  "item.parasiteking.parasite_claw": "Хитиновый клинок",
+  "item.parasiteking.mutant_heart": "Сердце мутанта",
+  "item.parasiteking.infested_biomass": "Заражённая биомасса",
+  "item.parasiteking.parasite_cocoon": "Пульсирующий кокон",
+  "item.parasiteking.hive_tunnel_node": "Вход в Подземный Улей",
+  "item.parasiteking.military_barricade": "Военная баррикада",
+  "entity.parasiteking.larva": "Прыгун-Разведчик",
+  "entity.parasiteking.spitter": "Кислотный Плеватель",
+  "entity.parasiteking.juggernaut": "Джаггернаут",
+  "entity.parasiteking.mutant_parasite": "Заразитель",
+  "entity.parasiteking.soldier": "Военный",
+  "entity.parasiteking.cleaner": "Охотник-Чистильщик"
+}

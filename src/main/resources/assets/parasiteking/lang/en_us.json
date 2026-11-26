@@ -1,0 +1,18 @@
+{
+  "itemGroup.parasiteking.parasiteking_tab": "Parasite King",
+  "item.parasiteking.assault_rifle": "Assault Rifle",
+  "item.parasiteking.flamethrower": "Flamethrower",
+  "item.parasiteking.pheromone_staff": "Pheromone Staff",
+  "item.parasiteking.parasite_claw": "Parasite Claw",
+  "item.parasiteking.mutant_heart": "Mutant Heart",
+  "item.parasiteking.infested_biomass": "Infested Biomass",
+  "item.parasiteking.parasite_cocoon": "Parasite Cocoon",
+  "item.parasiteking.hive_tunnel_node": "Hive Tunnel Node",
+  "item.parasiteking.military_barricade": "Military Barricade",
+  "entity.parasiteking.larva": "Larva",
+  "entity.parasiteking.spitter": "Spitter",
+  "entity.parasiteking.juggernaut": "Juggernaut",
+  "entity.parasiteking.mutant_parasite": "Mutant Parasite",
+  "entity.parasiteking.soldier": "Soldier",
+  "entity.parasiteking.cleaner": "Cleaner"
+}
